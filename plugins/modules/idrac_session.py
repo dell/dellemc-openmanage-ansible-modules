@@ -129,7 +129,7 @@ EXAMPLES = r"""
 ---
 - name: Create a session
   dellemc.openmanage.idrac_session:
-    hostname: 198.162.0.1
+    hostname: 192.168.0.1
     username: username
     password: password
     ca_path: "/path/to/ca_cert.pem"
@@ -138,7 +138,7 @@ EXAMPLES = r"""
 
 - name: Delete a session
   dellemc.openmanage.idrac_session:
-    hostname: 198.162.0.1
+    hostname: 192.168.0.1
     ca_path: "/path/to/ca_cert.pem"
     state: absent
     x_auth_token: aed4aa802b748d2f3b31deec00a6b28a
@@ -149,7 +149,7 @@ EXAMPLES = r"""
   block:
     - name: Create a session
       dellemc.openmanage.idrac_session:
-        hostname: 198.162.0.1
+        hostname: 192.168.0.1
         username: username
         password: password
         ca_path: "/path/to/ca_cert.pem"
@@ -159,19 +159,19 @@ EXAMPLES = r"""
 
     - name: Call idrac_firmware_info module
       dellemc.openmanage.idrac_firmware_info:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         ca_path: "/path/to/ca_cert.pem"
         x_auth_token: "{{ authData.x_auth_token }}"
 
     - name: Call idrac_user_info module
       dellemc.openmanage.idrac_user_info:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         ca_path: "/path/to/ca_cert.pem"
         x_auth_token: "{{ authData.x_auth_token }}"
   always:
     - name: Destroy a session
       dellemc.openmanage.idrac_session:
-        hostname: 198.162.0.1
+        hostname: 192.168.0.1
         ca_path: "/path/to/ca_cert.pem"
         state: absent
         x_auth_token: "{{ authData.x_auth_token }}"
@@ -180,7 +180,7 @@ EXAMPLES = r"""
 
 - name: Delete a session using username/password (with self-session protection)
   dellemc.openmanage.idrac_session:
-    hostname: 198.162.0.1
+    hostname: 192.168.0.1
     username: username
     password: password
     ca_path: "/path/to/ca_cert.pem"
@@ -192,7 +192,7 @@ EXAMPLES = r"""
   block:
     - name: Check current session utilization
       dellemc.openmanage.idrac_session_info:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: username
         idrac_password: password
         ca_path: "/path/to/ca_cert.pem"

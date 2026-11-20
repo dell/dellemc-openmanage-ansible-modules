@@ -1,3 +1,5 @@
+.. Copyright © 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+
 .. _idrac_system_erase_module:
 
 
@@ -130,7 +132,7 @@ Examples
     ---
     - name: Erase a single component and power on the server
       dellemc.openmanage.idrac_system_erase:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: username
         idrac_password: passw0rd
         ca_path: "/path/to/ca_cert.pem"
@@ -139,7 +141,7 @@ Examples
 
     - name: Erase multiple components and do not power on the server after the erase operation is completed
       dellemc.openmanage.idrac_system_erase:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: username
         idrac_password: passw0rd
         ca_path: "/path/to/ca_cert.pem"
@@ -147,7 +149,7 @@ Examples
 
     - name: Erase multiple components and do not wait for the job completion
       dellemc.openmanage.idrac_system_erase:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: username
         idrac_password: passw0rd
         ca_path: "/path/to/ca_cert.pem"

@@ -45,14 +45,14 @@ EXAMPLES = """
 ---
 - name: Retrieve basic details of all user accounts.
   dellemc.openmanage.idrac_user_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: idrac_user
     idrac_password: idrac_password
     ca_path: "/path/to/ca_cert.pem"
 
 - name: Retrieve user details using user_id
   dellemc.openmanage.idrac_user_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: idrac_user
     idrac_password: idrac_password
     ca_path: "/path/to/ca_cert.pem"
@@ -60,7 +60,7 @@ EXAMPLES = """
 
 - name: Retrieve user details using username
   dellemc.openmanage.idrac_user_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: idrac_user
     idrac_password: idrac_password
     ca_path: "/path/to/ca_cert.pem"
