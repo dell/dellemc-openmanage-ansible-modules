@@ -97,7 +97,7 @@ class TestOmeTemplate(FakeAnsibleModule):
             "SecondaryNTPAddress1": "XX.XX.XX.XX",
             "SecondaryNTPAddress2": "XY.XY.XY.XY",
             "SystemTime": None,
-            "TimeSource": "10.136.112.222",
+            "TimeSource": "192.0.2.222",
             "TimeZone": "TZ_ID_66",
             "TimeZoneIdLinux": None,
             "TimeZoneIdWindows": None,
@@ -122,7 +122,7 @@ class TestOmeTemplate(FakeAnsibleModule):
     sub_param5 = {
         "param": {
             "enable_ntp": False,
-            "primary_ntp_address": "10.136.112.220"
+            "primary_ntp_address": "192.0.2.220"
         },
         "msg": "enable_ntp is False but any of the following are missing:"
                " time_zone, system_time"
@@ -130,7 +130,7 @@ class TestOmeTemplate(FakeAnsibleModule):
     sub_param6 = {
         "param": {
             "enable_ntp": False,
-            "secondary_ntp_address1": "10.136.112.220",
+            "secondary_ntp_address1": "192.0.2.220",
             "system_time": "2020-03-31 21:35:19"
         },
         "msg": "parameters are mutually exclusive: system_time|secondary_ntp_address1"
@@ -138,22 +138,22 @@ class TestOmeTemplate(FakeAnsibleModule):
     sub_param7 = {
         "param": {
             "enable_ntp": False,
-            "secondary_ntp_address2": "10.136.112.220",
+            "secondary_ntp_address2": "192.0.2.220",
             "system_time": "2020-03-31 21:35:19"
         },
         "msg": "parameters are mutually exclusive: system_time|secondary_ntp_address2"
     }
-    sub_param8 = {"param": {"enable_ntp": False, "primary_ntp_address": "10.136.112.220",
-                            "secondary_ntp_address1": "10.136.112.220", "system_time": "2020-03-31 21:35:19"},
+    sub_param8 = {"param": {"enable_ntp": False, "primary_ntp_address": "192.0.2.220",
+                            "secondary_ntp_address1": "192.0.2.220", "system_time": "2020-03-31 21:35:19"},
                   "msg": "parameters are mutually exclusive: system_time|primary_ntp_address,"
                          " system_time|secondary_ntp_address1"}
     sub_param9 = {
-        "param": {"enable_ntp": False, "system_time": "2020-03-31 21:35:19", "primary_ntp_address": "10.136.112.220",
-                  "secondary_ntp_address2": "10.136.112.220"},
+        "param": {"enable_ntp": False, "system_time": "2020-03-31 21:35:19", "primary_ntp_address": "192.0.2.220",
+                  "secondary_ntp_address2": "192.0.2.220"},
         "msg": "parameters are mutually exclusive: system_time|primary_ntp_address, system_time|secondary_ntp_address2"}
     sub_param10 = {
-        "param": {"enable_ntp": False, "system_time": "2020-03-31 21:35:19", "primary_ntp_address": "10.136.112.220",
-                  "secondary_ntp_address2": "10.136.112.220", "secondary_ntp_address1": "10.136.112.220"},
+        "param": {"enable_ntp": False, "system_time": "2020-03-31 21:35:19", "primary_ntp_address": "192.0.2.220",
+                  "secondary_ntp_address2": "192.0.2.220", "secondary_ntp_address1": "192.0.2.220"},
         "msg": "parameters are mutually exclusive: system_time|primary_ntp_address,"
                " system_time|secondary_ntp_address1, system_time|secondary_ntp_address2"}
     sub_param11 = {
@@ -252,9 +252,9 @@ class TestOmeTemplate(FakeAnsibleModule):
     def test_get_payload_time_case2(self, ome_default_args):
         new_param = {
             "enable_ntp": True,
-            "primary_ntp_address": "10.136.112.220",
-            "secondary_ntp_address1": "10.136.112.221",
-            "secondary_ntp_address2": "10.136.112.222",
+            "primary_ntp_address": "192.0.2.220",
+            "secondary_ntp_address1": "192.0.2.221",
+            "secondary_ntp_address2": "192.0.2.222",
             "system_time": None,
             "time_zone": "TZ_ID_66"
         }
@@ -263,24 +263,24 @@ class TestOmeTemplate(FakeAnsibleModule):
         payload = self.module.get_payload(f_module)
         assert ome_default_args == {
             "enable_ntp": True,
-            "primary_ntp_address": "10.136.112.220",
-            "secondary_ntp_address1": "10.136.112.221",
-            "secondary_ntp_address2": "10.136.112.222",
+            "primary_ntp_address": "192.0.2.220",
+            "secondary_ntp_address1": "192.0.2.221",
+            "secondary_ntp_address2": "192.0.2.222",
             "system_time": None,
             "time_zone": "TZ_ID_66",
             "hostname": "XX.XX.XX.XX",
             "username": "username",
             "password": "password",
             "ca_path": "/path/ca_bundle"}
-        assert payload == {"EnableNTP": True, "TimeZone": "TZ_ID_66", "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222"
+        assert payload == {"EnableNTP": True, "TimeZone": "TZ_ID_66", "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222"
                            }
 
     def test_get_payload_with_security_auth_params(self, ome_default_args):
         new_param = {
             "enable_ntp": True,
-            "primary_ntp_address": "10.136.112.220",
+            "primary_ntp_address": "192.0.2.220",
             "secondary_ntp_address1": None,
             "secondary_ntp_address2": None,
             "system_time": None,
@@ -295,7 +295,7 @@ class TestOmeTemplate(FakeAnsibleModule):
         f_module = self.get_module_mock(params=ome_default_args)
         payload = self.module.get_payload(f_module)
         assert payload == {"EnableNTP": True, "TimeZone": "TZ_ID_66",
-                           "PrimaryNTPAddress": "10.136.112.220"}
+                           "PrimaryNTPAddress": "192.0.2.220"}
         assert "enforce_validate_certs" not in payload.values()
         assert "cert_fingerprint" not in payload.values()
 
@@ -305,22 +305,22 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "@odata.type": "#Network.TimeConfiguration",
                            "@odata.id": "/api/ApplicationService/Network/TimeConfiguration", "TimeZone": "TZ_ID_02",
                            "TimeZoneIdLinux": "Asia/Colombo", "TimeZoneIdWindows": "Sri Lanka Standard Time",
-                           "EnableNTP": True, "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221", "SecondaryNTPAddress2": "10.136.112.222",
-                           "SystemTime": "2020-04-01 15:39:23.825", "TimeSource": "10.136.112.222",
+                           "EnableNTP": True, "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221", "SecondaryNTPAddress2": "192.0.2.222",
+                           "SystemTime": "2020-04-01 15:39:23.825", "TimeSource": "192.0.2.222",
                            "UtcTime": "2020-04-01 10:09:23.825"}
         payload = {"EnableNTP": True, "TimeZone": "TZ_ID_66",
-                   "SecondaryNTPAddress1": "10.136.112.02",
-                   "SecondaryNTPAddress2": "10.136.112.03"
+                   "SecondaryNTPAddress1": "192.0.2.02",
+                   "SecondaryNTPAddress2": "192.0.2.03"
                    }
         f_module = self.get_module_mock(params=ome_default_args)
         ome_response_mock.json_data = current_setting
         setting = self.module.get_updated_payload(ome_connection_mock_for_application_network_time,
                                                   f_module, payload)
         expected_payload = {"EnableNTP": True, "TimeZone": "TZ_ID_66",
-                            "SecondaryNTPAddress1": "10.136.112.02",
-                            "SecondaryNTPAddress2": "10.136.112.03",
-                            "PrimaryNTPAddress": "10.136.112.220",  # updated not given key from current_setting
+                            "SecondaryNTPAddress1": "192.0.2.02",
+                            "SecondaryNTPAddress2": "192.0.2.03",
+                            "PrimaryNTPAddress": "192.0.2.220",  # updated not given key from current_setting
                             "SystemTime": "2020-04-01 15:39:23.825",  # system will be ignore from ome
                             }
         assert setting == expected_payload
@@ -334,15 +334,15 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "TimeZone": "TZ_ID_02", "TimeZoneIdLinux": "Asia/Colombo",
                            "TimeZoneIdWindows": "Sri Lanka Standard Time",
                            "EnableNTP": True,
-                           "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222",
+                           "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222",
                            "SystemTime": "2020-04-01 15:39:23.825",
-                           "TimeSource": "10.136.112.222", "UtcTime": "2020-04-01 10:09:23.825"}
+                           "TimeSource": "192.0.2.222", "UtcTime": "2020-04-01 10:09:23.825"}
         payload = {"EnableNTP": True, "TimeZone": "TZ_ID_02",
-                   "PrimaryNTPAddress": "10.136.112.220",
-                   "SecondaryNTPAddress1": "10.136.112.221",
-                   "SecondaryNTPAddress2": "10.136.112.222"
+                   "PrimaryNTPAddress": "192.0.2.220",
+                   "SecondaryNTPAddress1": "192.0.2.221",
+                   "SecondaryNTPAddress2": "192.0.2.222"
                    }
         ome_response_mock.json_data = current_setting
         check_mode_no_diff_msg = "No changes found to be applied to the time configuration."
@@ -360,12 +360,12 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "TimeZone": "TZ_ID_02", "TimeZoneIdLinux": "Asia/Colombo",
                            "TimeZoneIdWindows": "Sri Lanka Standard Time",
                            "EnableNTP": True,
-                           "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222",
+                           "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222",
                            "SystemTime": "2020-04-01 15:39:23.825",
-                           "TimeSource": "10.136.112.222", "UtcTime": "2020-04-01 10:09:23.825"}
-        payload = {"EnableNTP": True, "PrimaryNTPAddress": "10.136.112.220"}
+                           "TimeSource": "192.0.2.222", "UtcTime": "2020-04-01 10:09:23.825"}
+        payload = {"EnableNTP": True, "PrimaryNTPAddress": "192.0.2.220"}
         ome_response_mock.json_data = current_setting
         check_mode_no_diff_msg = "No changes found to be applied to the time configuration."
         f_module = self.get_module_mock(params=ome_default_args, check_mode=True)
@@ -382,12 +382,12 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "TimeZone": "TZ_ID_02", "TimeZoneIdLinux": "Asia/Colombo",
                            "TimeZoneIdWindows": "Sri Lanka Standard Time",
                            "EnableNTP": True,
-                           "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222",
+                           "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222",
                            "SystemTime": "2020-04-01 15:39:23.825",
-                           "TimeSource": "10.136.112.222", "UtcTime": "2020-04-01 10:09:23.825"}
-        payload = {"EnableNTP": True, "PrimaryNTPAddress": "10.136.112.221"}  # change in value
+                           "TimeSource": "192.0.2.222", "UtcTime": "2020-04-01 10:09:23.825"}
+        payload = {"EnableNTP": True, "PrimaryNTPAddress": "192.0.2.221"}  # change in value
         ome_response_mock.json_data = current_setting
         check_mode_no_diff_msg = "Changes found to be applied to the time configuration."
         f_module = self.get_module_mock(params=ome_default_args, check_mode=True)
@@ -405,15 +405,15 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "TimeZone": "TZ_ID_02", "TimeZoneIdLinux": " Asia/Colombo",
                            "TimeZoneIdWindows": "Sri Lanka Standard Time",
                            "EnableNTP": True,
-                           "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222",
+                           "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222",
                            "SystemTime": "2020-04-01 15:39:23.825",
-                           "TimeSource": "10.136.112.222", "UtcTime": "2020-04-01 10:09:23.825"}
+                           "TimeSource": "192.0.2.222", "UtcTime": "2020-04-01 10:09:23.825"}
         payload = {'EnableNTP': True,
-                   'PrimaryNTPAddress': '10.136.112.220',
-                   'SecondaryNTPAddress1': '10.136.112.221',
-                   'SecondaryNTPAddress2': '10.136.112.222',
+                   'PrimaryNTPAddress': '192.0.2.220',
+                   'SecondaryNTPAddress1': '192.0.2.221',
+                   'SecondaryNTPAddress2': '192.0.2.222',
                    'SystemTime': '2020-04-01 15:39:23.826',
                    'TimeZone': 'TZ_ID_02'}
         ome_response_mock.json_data = current_setting
@@ -538,15 +538,15 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "TimeZone": "TZ_ID_02", "TimeZoneIdLinux": "Asia/Colombo",
                            "TimeZoneIdWindows": "Sri Lanka Standard Time",
                            "EnableNTP": True,
-                           "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222",
+                           "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222",
                            "SystemTime": "2020-04-01 15:39:23.825",
-                           "TimeSource": "10.136.112.222", "UtcTime": "2020-04-01 10:09:23.825"}
+                           "TimeSource": "192.0.2.222", "UtcTime": "2020-04-01 10:09:23.825"}
         payload = {"EnableNTP": True, "TimeZone": "TZ_ID_02",
-                   "PrimaryNTPAddress": "10.136.112.220",
-                   "SecondaryNTPAddress1": "10.136.112.221",
-                   "SecondaryNTPAddress2": "10.136.112.222"
+                   "PrimaryNTPAddress": "192.0.2.220",
+                   "SecondaryNTPAddress1": "192.0.2.221",
+                   "SecondaryNTPAddress2": "192.0.2.222"
                    }
         ome_response_mock.json_data = current_setting
         check_mode_no_diff_msg = "No changes made to the time configuration as the entered values are the same as the current configuration."
@@ -564,12 +564,12 @@ class TestOmeTemplate(FakeAnsibleModule):
                            "TimeZone": "TZ_ID_02", "TimeZoneIdLinux": "Asia/Colombo",
                            "TimeZoneIdWindows": "Sri Lanka Standard Time",
                            "EnableNTP": True,
-                           "PrimaryNTPAddress": "10.136.112.220",
-                           "SecondaryNTPAddress1": "10.136.112.221",
-                           "SecondaryNTPAddress2": "10.136.112.222",
+                           "PrimaryNTPAddress": "192.0.2.220",
+                           "SecondaryNTPAddress1": "192.0.2.221",
+                           "SecondaryNTPAddress2": "192.0.2.222",
                            "SystemTime": "2020-04-01 15:39:23.825",
-                           "TimeSource": "10.136.112.222", "UtcTime": "2020-04-01 10:09:23.825"}
-        payload = {"EnableNTP": True, "PrimaryNTPAddress": "10.136.112.220"}
+                           "TimeSource": "192.0.2.222", "UtcTime": "2020-04-01 10:09:23.825"}
+        payload = {"EnableNTP": True, "PrimaryNTPAddress": "192.0.2.220"}
         ome_response_mock.json_data = current_setting
         check_mode_no_diff_msg = "No changes made to the time configuration as the entered values are the same as the current configuration."
         f_module = self.get_module_mock(params=ome_default_args, check_mode=False)

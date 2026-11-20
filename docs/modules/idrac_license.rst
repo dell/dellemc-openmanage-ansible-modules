@@ -1,3 +1,5 @@
+.. Copyright © 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+
 .. _idrac_license_module:
 
 
@@ -333,7 +335,7 @@ Examples
 
     - name: Import a license to iDRAC from local
       dellemc.openmanage.idrac_license:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: "username"
         idrac_password: "password"
         ca_path: "/path/to/ca_cert.pem"
@@ -345,7 +347,7 @@ Examples
 
     - name: Import a license to iDRAC from NFS share
       dellemc.openmanage.idrac_license:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: "username"
         idrac_password: "password"
         ca_path: "/path/to/ca_cert.pem"
@@ -358,7 +360,7 @@ Examples
 
     - name: Import a license to iDRAC from CIFS share
       dellemc.openmanage.idrac_license:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: "username"
         idrac_password: "password"
         ca_path: "/path/to/ca_cert.pem"
@@ -373,7 +375,7 @@ Examples
 
     - name: Import a license to iDRAC from HTTP share
       dellemc.openmanage.idrac_license:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: "username"
         idrac_password: "password"
         ca_path: "/path/to/ca_cert.pem"
@@ -388,7 +390,7 @@ Examples
 
     - name: Delete a License from iDRAC
       dellemc.openmanage.idrac_license:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: "username"
         idrac_password: "password"
         ca_path: "/path/to/ca_cert.pem"

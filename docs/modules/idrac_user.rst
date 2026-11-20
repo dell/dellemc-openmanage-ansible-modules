@@ -1,3 +1,5 @@
+.. Copyright © 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+
 .. _idrac_user_module:
 
 
@@ -195,7 +197,7 @@ Examples
     ---
     - name: Configure a new iDRAC user
       dellemc.openmanage.idrac_user:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: idrac_user
         idrac_password: idrac_password
         ca_path: "/path/to/ca_cert.pem"
@@ -213,7 +215,7 @@ Examples
 
     - name: Modify existing iDRAC user username and password
       dellemc.openmanage.idrac_user:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: idrac_user
         idrac_password: idrac_password
         ca_path: "/path/to/ca_cert.pem"
@@ -224,7 +226,7 @@ Examples
 
     - name: Delete existing iDRAC user account
       dellemc.openmanage.idrac_user:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: idrac_user
         idrac_password: idrac_password
         ca_path: "/path/to/ca_cert.pem"
