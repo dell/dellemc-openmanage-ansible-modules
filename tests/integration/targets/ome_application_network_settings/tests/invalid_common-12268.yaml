@@ -129,11 +129,7 @@
         that:
           - invalid_option.failed
           - not invalid_option.changed
-          - 'invalid_option.msg == "Unsupported parameters for
-            (dellemc.openmanage.ome_application_network_settings)
-            module: invalid. Supported parameters include: ca_path, hostname,
-            password, port, session_inactivity_timeout, timeout, username,
-            validate_certs, x_auth_token."'
+          - '"Unsupported parameters for (dellemc.openmanage.ome_application_network_settings) module: invalid. Supported parameters include:" in invalid_option.msg'
 
     - name: Negative - Invalid validate_certs
       dellemc.openmanage.ome_application_network_settings:

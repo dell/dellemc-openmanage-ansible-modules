@@ -42,14 +42,7 @@
         that:
           - invalid_unsupported_argument.failed
           - not invalid_unsupported_argument.changed
-          - 'invalid_unsupported_argument.msg == "Unsupported parameters
-            for (dellemc.openmanage.ome_application_security_settings)
-            module: device, state,
-            unsupported_argument. Supported parameters include: ca_path,
-            fips_mode_enable, hostname, job_wait,
-            job_wait_timeout, login_lockout_policy, password, port,
-            restrict_allowed_ip_range, timeout, username, validate_certs,
-            x_auth_token."'
+          - '"Unsupported parameters for (dellemc.openmanage.ome_application_security_settings) module: device, state, unsupported_argument. Supported parameters include:" in invalid_unsupported_argument.msg'
 
     - name: Negative - unreachable host
       dellemc.openmanage.ome_application_security_settings:

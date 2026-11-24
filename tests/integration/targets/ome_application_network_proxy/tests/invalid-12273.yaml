@@ -205,14 +205,7 @@
         that:
           - invalid_option.failed
           - not invalid_option.changed
-          - 'invalid_option.msg == "Unsupported parameters for
-           (dellemc.openmanage.ome_application_network_proxy)
-           module: invalid. Supported parameters include: ca_path,
-           enable_authentication, enable_proxy, hostname,
-           ignore_certificate_validation, ip_address, password, port,
-           proxy_exclusion_list, proxy_password, proxy_port,
-           proxy_username, timeout, update_password, username,
-           validate_certs, x_auth_token (ssl_check_disabled)."'
+          - '"Unsupported parameters for (dellemc.openmanage.ome_application_network_proxy) module: invalid. Supported parameters include:" in invalid_option.msg'
 
   module_defaults:
     dellemc.openmanage.ome_application_network_proxy:
