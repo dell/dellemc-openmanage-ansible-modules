@@ -17,7 +17,7 @@
     - name: Update SMTP destination server configuration with authentication
         (Check mode - changes expected)
       dellemc.openmanage.ome_application_alerts_smtp: &withauth
-        destination_address: localhost
+        destination_address: test2
         port_number: 25
         use_ssl: true
         enable_authentication: true
@@ -56,7 +56,7 @@
     - name: Update SMTP destination server configuration without authentication
         (Check mode - changes expected)
       dellemc.openmanage.ome_application_alerts_smtp: &withoutauth
-        destination_address: localhost
+        destination_address: test2
         port_number: 25
         use_ssl: true
         enable_authentication: false
@@ -96,7 +96,7 @@
           - results_with_auth.msg == results_without_auth.msg == (
             "Successfully updated the SMTP settings.")
           - results_with_auth.smtp_details.DestinationAddress ==
-            smtp_uri.json.value[0].DestinationAddress == "localhost"
+            smtp_uri.json.value[0].DestinationAddress == "test2"
           - results_with_auth.smtp_details.PortNumber ==
             smtp_uri.json.value[0].PortNumber == 25
           - results_with_auth.smtp_details.UseCredentials ==
@@ -108,7 +108,7 @@
           - not no_cm_changes_without_auth.changed
           - not idempotence_without_auth.changed
           - results_without_auth.smtp_details.DestinationAddress ==
-            without_auth_uri.json.value[0].DestinationAddress == "localhost"
+            without_auth_uri.json.value[0].DestinationAddress == "test2"
           - results_without_auth.smtp_details.PortNumber ==
             without_auth_uri.json.value[0].PortNumber == 25
           - results_without_auth.smtp_details.UseCredentials ==

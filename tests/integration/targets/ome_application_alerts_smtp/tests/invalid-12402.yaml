@@ -32,7 +32,7 @@
 
     - name: Invalid port number
       dellemc.openmanage.ome_application_alerts_smtp:
-        destination_address: localhost
+        destination_address: test2
         port_number: 9
         use_ssl: true
         enable_authentication: true
