@@ -26,7 +26,7 @@
         proxy_port: 444
         enable_authentication: true
         proxy_username: "proxy_username"
-        proxy_password: "proxy_password"
+        proxy_password: "Proxy#Pass123!"
       register: cm_changes
       check_mode: true
 
