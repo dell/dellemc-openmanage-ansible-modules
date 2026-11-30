@@ -26,7 +26,7 @@
         proxy_port: 444
         enable_authentication: true
         proxy_username: "proxy_username"
-        proxy_password: "proxy_password"
+        proxy_password: "Proxy#Pass123!"
         proxy_exclusion_list:
           - 192.168.0.2
       register: cm_changes
