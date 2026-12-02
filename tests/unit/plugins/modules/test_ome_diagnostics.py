@@ -209,6 +209,23 @@ class TestOMEDiagnostics(FakeAnsibleModule):
         assert result["msg"] == "Unable to access the share. Ensure that the share address, share name, " \
                                 "share domain, and share credentials provided are correct."
 
+    @pytest.mark.parametrize("job_result, expected", [((False, ""), True), ((True, "failed"), False)])
+    def test_test_network_connection_wait(self, job_result, expected, ome_conn_mock_diagnostics, ome_default_args,
+                                          ome_response_mock):
+        ome_default_args.update({"share_address": "XX.XX.XX.XX", "share_type": "NFS", "share_name": "iso",
+                                 "share_user": None, "share_password": None, "share_domain": None})
+        f_module = self.get_module_mock(params=ome_default_args)
+        ome_conn_mock_diagnostics.test_network_connection.return_value = ome_response_mock
+        ome_response_mock.json_data = {"Id": 25011}
+        ome_conn_mock_diagnostics.job_tracking.return_value = job_result
+        if expected:
+            assert self.module.test_network_connection(f_module, ome_conn_mock_diagnostics) is True
+        else:
+            with pytest.raises(Exception) as exc:
+                self.module.test_network_connection(f_module, ome_conn_mock_diagnostics)
+            assert "Unable to access the share" in str(exc.value)
+        ome_conn_mock_diagnostics.job_tracking.assert_called_once_with(25011, job_wait_sec=60, sleep_time=5)
+
     @pytest.mark.parametrize("exc_type",
                              [IOError, ValueError, SSLError, TypeError, ConnectionError, HTTPError, URLError])
     def test_ome_diagnostics_main_exception_case(self, exc_type, mocker, ome_default_args,
