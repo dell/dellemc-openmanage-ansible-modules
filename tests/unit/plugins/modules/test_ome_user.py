@@ -225,7 +225,7 @@ class TestOmeUser(FakeAnsibleModule):
                            "Enabled": True, "Description": None, "DirectoryServiceId": None,
                            "Name": None, "Locked": None, "UserTypeId": None}})
         mocker.patch(MODULE_PATH + 'ome_user.get_user_id_from_name', return_value=None)
-        method, path, payload = self.module._get_resource_parameters(f_module, ome_response_mock)
+        _, _, payload = self.module._get_resource_parameters(f_module, ome_response_mock)
         assert payload == {"UserName": "user1", "Password": "UserPassword", "RoleId": "10", "Enabled": True}
 
     def test_main_user_accepts_documented_ome_account_attributes(self, mocker, ome_default_args,
