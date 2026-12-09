@@ -43,8 +43,10 @@
           - invalid_unsupported_argument.failed
           - not invalid_unsupported_argument.changed
           - >-
-            "Unsupported parameters for (dellemc.openmanage.ome_application_security_settings) module: device, state, unsupported_argument.
-            Supported parameters include:" in invalid_unsupported_argument.msg
+            "Unsupported parameters for
+            (dellemc.openmanage.ome_application_security_settings) module:
+            device, state, unsupported_argument. Supported parameters
+            include:" in invalid_unsupported_argument.msg
 
     - name: Negative - unreachable host
       dellemc.openmanage.ome_application_security_settings:

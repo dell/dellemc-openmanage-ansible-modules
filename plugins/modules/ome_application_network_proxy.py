@@ -276,7 +276,7 @@ def get_payload(module):
         "ignore_certificate_validation": "SslCheckDisabled",
         "proxy_exclusion_list": "ProxyExclusionList"
     }
-    payload = dict([(proxy_payload_map[key], params[key]) for key in proxy_payload_map if params.get(key) is not None])
+    payload = {proxy_payload_map[key]: params[key] for key in proxy_payload_map if params.get(key) is not None}
     if params.get("proxy_exclusion_list") is not None:
         payload["ProxyExclusionList"] = ";".join(params["proxy_exclusion_list"])
     return payload
