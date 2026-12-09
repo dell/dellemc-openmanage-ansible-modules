@@ -22,6 +22,8 @@ from io import StringIO
 from ansible.module_utils._text import to_text
 
 MODULE_PATH = 'ansible_collections.dellemc.openmanage.plugins.modules.'
+# Dummy value for unit tests only; not a real credential.
+TEST_USER_CREDENTIAL = "secret"
 
 
 @pytest.fixture
@@ -250,7 +252,7 @@ class TestOmeUser(FakeAnsibleModule):
         assert result['changed'] is True
 
     def test_redact_password_fields(self):
-        data = {"UserName": "user1", "Password": "secret", "PlainTextPassword": "secret"}
+        data = {"UserName": "user1", "Password": TEST_USER_CREDENTIAL, "PlainTextPassword": TEST_USER_CREDENTIAL}
         redacted = self.module._redact_password_fields(data)
         assert redacted["Password"] == "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER"
         assert redacted["PlainTextPassword"] == "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER"

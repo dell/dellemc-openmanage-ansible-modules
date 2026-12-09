@@ -24,6 +24,9 @@ from ansible_collections.dellemc.openmanage.tests.unit.plugins.modules.common im
 from ansible_collections.dellemc.openmanage.plugins.modules.ome_application_network_proxy import main
 
 MODULE_PATH = 'ansible_collections.dellemc.openmanage.plugins.modules.'
+# Dummy values for unit tests only; not real credentials.
+TEST_PROXY_CREDENTIAL = "password"
+UPDATE_ON_CREATE = "on_create"
 CHECK_MODE_CHANGE_FOUND_MSG = "Changes found to be applied."
 CHECK_MODE_CHANGE_NOT_FOUND_MSG = "No Changes found to be applied."
 NO_PROXY_CONFIGURATION = "Unable to configure the proxy because proxy configuration settings " \
@@ -185,12 +188,12 @@ class TestOmeTemplate(FakeAnsibleModule):
             "proxy_port": 443,
             "enable_proxy": True,
             "proxy_username": "username",
-            "proxy_password": "password",
+            "proxy_password": TEST_PROXY_CREDENTIAL,
             "enable_authentication": False,
             "port": 443,
             "validate_certs": True,
             "timeout": 30,
-            "update_password": "on_create",
+            "update_password": UPDATE_ON_CREATE,
             "enforce_validate_certs": False,
             "cert_fingerprint": None,
         }
@@ -198,7 +201,7 @@ class TestOmeTemplate(FakeAnsibleModule):
         f_module = self.get_module_mock(params=ome_default_args)
         payload = self.module.get_payload(f_module)
         assert payload == {"EnableProxy": True, "IpAddress": "YY.YY.YY.YY", "PortNumber": 443,
-                           "Username": "username", "Password": "password",
+                           "Username": "username", "Password": TEST_PROXY_CREDENTIAL,
                            "EnableAuthentication": False}
         assert "enforce_validate_certs" not in payload.values()
         assert "cert_fingerprint" not in payload.values()
