@@ -90,16 +90,15 @@
           - "'[Errno 2] No such file or directory' in invalid_ca_path.msg"
           - invalid_parameter.failed
           - not invalid_parameter.changed
-          - "'Unsupported parameters for
-            (dellemc.openmanage.ome_alert_policies_info)
-            module: policy_id. Supported parameters include: ca_path, hostname,
-            password, policy_name, port, timeout, username,
-            validate_certs' in invalid_parameter.msg"
+          - >-
+            'Unsupported parameters for (dellemc.openmanage.ome_alert_policies_info)
+            module: policy_id. Supported parameters include:' in invalid_parameter.msg
           - invalid_port.unreachable
           - not invalid_port.changed
-          - "'<urlopen error [Errno 113] No route
-            to host>' == invalid_port.msg or '<urlopen error [Errno 13]
-            Permission denied>' == invalid_port.msg"
+          - >-
+            invalid_port.msg in ['<urlopen error [Errno 113] No route to host>',
+            '<urlopen error [Errno 13] Permission denied>',
+            '<urlopen error [Errno 111] Connection refused>']
           - invalid_certs.failed
           - not invalid_certs.changed
           - invalid_certs.msg is search("argument

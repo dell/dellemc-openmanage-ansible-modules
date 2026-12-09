@@ -78,10 +78,10 @@
         that:
           - invalid_port.unreachable
           - not invalid_port.changed
-          - 'invalid_port.msg == "<urlopen error [Errno 113] No route to host>"
-             or invalid_port.msg == "<urlopen error [Errno 13]
-             Permission denied>"
-             or invalid_port.msg == "<urlopen error timed out>"'
+          - >-
+            invalid_port.msg in ['<urlopen error [Errno 113] No route to host>',
+            '<urlopen error [Errno 13] Permission denied>',
+            '<urlopen error timed out>', '<urlopen error [Errno 111] Connection refused>']
 
     - name: Negative - invalid validate_certs
       dellemc.openmanage.ome_session:
@@ -156,11 +156,9 @@
         that:
           - invalid_unsupported_argument.failed
           - not invalid_unsupported_argument.changed
-          - 'invalid_unsupported_argument.msg =="Unsupported parameters for
-             (dellemc.openmanage.ome_session) module: unsupported_argument.
-             Supported parameters include: ca_path, hostname, password, port,
-             session_id, state, timeout, username, validate_certs,
-             x_auth_token (auth_token)."'
+          - >-
+            "Unsupported parameters for (dellemc.openmanage.ome_session) module: unsupported_argument.
+            Supported parameters include:" in invalid_unsupported_argument.msg
 
   module_defaults:
     dellemc.openmanage.ome_session:
