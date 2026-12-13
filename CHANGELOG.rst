@@ -4,6 +4,27 @@ Dell OpenManage Ansible Modules Release Notes
 
 .. contents:: Topics
 
+v11.0.1
+=======
+
+Release Summary
+---------------
+
+Qualification of the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.8, 4.7 and 4.6.
+
+Minor Changes
+-------------
+
+- Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.8.
+- ome_diagnostics - Wait up to 60 seconds, instead of 10, for the share validation job to finish.
+
+Known Issues
+------------
+
+- ome_application_certificate - OpenManage Enterprise 4.8 rejected the certificate chain used in the qualification test with the message "Certificate chain validation failed. Invalid certificate chain provided." for command upload_cert_chain; the same chain is accepted by OpenManage Enterprise 4.7.
+- ome_application_network_address - On OpenManage Enterprise 4.8 the DNS registration and DNS name of the appliance cannot be changed through the API; configure them from the appliance console.
+- ome_device_group, ome_firmware, ome_powerstate, ome_template - Some integration tests (IPv6 discovery, firmware baseline updates, power state changes and template deployment) could not be completed in the OpenManage Enterprise 4.8 qualification lab and are not counted as qualified.
+
 v11.0.0
 =======
 
@@ -35,8 +56,6 @@ Minor Changes
 - Enhanced idrac_lifecycle_controller_job_status_info module with improved status reporting.
 - Enhanced idrac_lifecycle_controller_status_info module with improved status reporting.
 - Enhanced idrac_storage_volume module with improved error handling.
-- Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.8.
-- ome_diagnostics - Wait up to 60 seconds, instead of 10, for the share validation job to finish.
 
 Removed Features
 ----------------
@@ -49,13 +68,6 @@ Removed Features
 - idrac_timezone_ntp - Use idrac_attributes as alternative.
 - dellemc_idrac_storage_volume - Use idrac_storage_volume as alternative.
 - idrac_syslog - Use idrac_attributes as alternative.
-
-Known Issues
-------------
-
-- ome_application_certificate - OpenManage Enterprise 4.8 rejected the certificate chain used in the qualification test with the message "Certificate chain validation failed. Invalid certificate chain provided." for command upload_cert_chain; the same chain is accepted by OpenManage Enterprise 4.7.
-- ome_application_network_address - On OpenManage Enterprise 4.8 the DNS registration and DNS name of the appliance cannot be changed through the API; configure them from the appliance console.
-- ome_device_group, ome_firmware, ome_powerstate, ome_template - Some integration tests (IPv6 discovery, firmware baseline updates, power state changes and template deployment) could not be completed in the OpenManage Enterprise 4.8 qualification lab and are not counted as qualified.
 
 New Modules
 -----------
