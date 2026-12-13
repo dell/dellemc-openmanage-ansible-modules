@@ -16,14 +16,19 @@ Minor Changes
 -------------
 
 - Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.8.
+- Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.7.
 - ome_diagnostics - Wait up to 60 seconds, instead of 10, for the share validation job to finish.
 
 Known Issues
 ------------
 
-- ome_application_certificate - OpenManage Enterprise 4.8 rejected the certificate chain used in the qualification test with the message "Certificate chain validation failed. Invalid certificate chain provided." for command upload_cert_chain; the same chain is accepted by OpenManage Enterprise 4.7.
-- ome_application_network_address - On OpenManage Enterprise 4.8 the DNS registration and DNS name of the appliance cannot be changed through the API; configure them from the appliance console.
-- ome_device_group, ome_firmware, ome_powerstate, ome_template - Some integration tests (IPv6 discovery, firmware baseline updates, power state changes and template deployment) could not be completed in the OpenManage Enterprise 4.8 qualification lab and are not counted as qualified.
+- ome_application_certificate - The upload_certificate_chain integration test failed on OpenManage Enterprise 4.8 and passed on 4.7. OpenManage Enterprise 4.8 rejected the certificate chain with the message "Certificate chain validation failed. Invalid certificate chain provided." for command upload_cert_chain.
+- ome_application_network_address - The set integration test failed on both OpenManage Enterprise 4.7 and 4.8, because the DNS registration and DNS name of the appliance cannot be changed through the API. Configure them from the appliance console.
+- ome_device_group - The add_ipv6 and remove_device integration tests failed on both OpenManage Enterprise 4.7 and 4.8. The qualification lab has no IPv6 network for the IPv6 discovery test.
+- ome_firmware - Five baseline integration tests (baseline, baseline_all_devices_specific_comp, baseline_device_id_all_comp, baseline_device_service_tag_specific_comp and baseline_devices_parameter) failed on both OpenManage Enterprise 4.7 and 4.8. On OpenManage Enterprise 4.7 only, six more tests (groups, ids, service_tag_and_id, service_tags and the two validate_firmware_reboot_type tests) also failed and were not re-run; they passed on 4.8.
+- ome_powerstate - The powerstate integration test failed on both OpenManage Enterprise 4.7 and 4.8.
+- ome_profile - The migrate, modify and unassign integration tests failed on OpenManage Enterprise 4.7 and were not completed; they passed on 4.8. The assign and other profile tests passed on both.
+- ome_template - The deploy integration test failed on both OpenManage Enterprise 4.7 and 4.8.
 
 v11.0.0
 =======
