@@ -22,17 +22,6 @@ Minor Changes
 - Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.6.
 - ome_diagnostics - Wait up to 60 seconds, instead of 10, for the share validation job to finish.
 
-Known Issues
-------------
-
-- ome_application_certificate - The upload_certificate_chain integration test failed on OpenManage Enterprise 4.6 and 4.8 and passed on 4.7. OpenManage Enterprise 4.8 rejected the certificate chain with the message "Certificate chain validation failed. Invalid certificate chain provided." for command upload_cert_chain.
-- ome_application_network_address - The set integration test failed on OpenManage Enterprise 4.6, 4.7 and 4.8. On 4.7 and 4.8 the cause is that the DNS registration and DNS name of the appliance cannot be changed through the API; configure them from the appliance console.
-- ome_device_group - The add_ipv6 and remove_device integration tests failed on OpenManage Enterprise 4.6, 4.7 and 4.8. The qualification lab has no IPv6 network for the IPv6 discovery test.
-- ome_firmware - Four baseline integration tests (baseline_all_devices_specific_comp, baseline_device_id_all_comp, baseline_device_service_tag_specific_comp and baseline_devices_parameter) failed on OpenManage Enterprise 4.6, 4.7 and 4.8, and the baseline test failed on 4.7 and 4.8 and passed on 4.6. Six more tests (groups, ids, service_tag_and_id, service_tags and the two validate_firmware_reboot_type tests) failed on 4.6 and 4.7 and were not re-run; they passed on 4.8.
-- ome_powerstate - The powerstate integration test failed on OpenManage Enterprise 4.6, 4.7 and 4.8.
-- ome_profile - The migrate, modify and unassign integration tests failed on OpenManage Enterprise 4.6 and 4.7 and were not completed; they passed on 4.8. The assign, create and delete integration tests failed on 4.6 only and were not re-run. The other profile tests passed on all three versions.
-- ome_template - The deploy integration test failed on OpenManage Enterprise 4.6, 4.7 and 4.8.
-
 v11.0.0
 =======
 
