@@ -12,7 +12,7 @@ v11.0.1
 Release Summary
 ---------------
 
-Qualification of the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.8, 4.7 and 4.6.
+Qualification of the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.8, 4.7 and 4.6, a security fix for the ome_user module, and bug fixes.
 
 Minor Changes
 -------------
@@ -21,6 +21,23 @@ Minor Changes
 - Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.7.
 - Qualified the OpenManage Enterprise (OME) modules with OpenManage Enterprise 4.6.
 - ome_diagnostics - Wait up to 60 seconds, instead of 10, for the share validation job to finish.
+- ome_user - The attributes parameter now declares its supported sub-options (UserName, Password, RoleId, Enabled, Description, Name, UserTypeId, DirectoryServiceId, Locked, EmailId, GenerateAndNotify and MultiFactorAuthenticationEnabled).
+- idrac_redfish_storage_controller - The ConvertToRAID and ConvertToNonRAID operations now fail with a clear message when a physical disk is in a RAID status that does not support the operation. A disk in the Online status is treated as already converted for ConvertToRAID.
+
+Security Fixes
+--------------
+
+- ome_user - The Password sub-option of attributes is now marked as no_log, so the password is masked in the module invocation log and in the task output, including error responses returned by OpenManage Enterprise (CWE-532).
+
+Bugfixes
+--------
+
+- idrac_redfish_storage_controller - (Issue 1149) - ConvertToRAID raises KeyError for an iDRAC10 physical disk (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1149)
+- idrac_redfish_storage_controller - check_mode no longer sends a live ConvertToRAID or ConvertToNonRAID request to iDRAC when the physical disk reports a RAID status other than Ready or NonRAID.
+- idrac_storage_volume - The RAID status of physical disks is now read correctly from both iDRAC9 and iDRAC10 response formats when selecting available disks.
+- idrac_bios - (Issue 1146) - idrac_bios module does not respect job_wait (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1146)
+- ome_application_network_proxy - (Issue 1153) - Module failed: 'enforce_validate_certs' with 11.0 (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1153)
+- ome_application_network_time - (Issue 1153) - Module failed: 'enforce_validate_certs' with 11.0 (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1153)
 
 v11.0.0
 =======
