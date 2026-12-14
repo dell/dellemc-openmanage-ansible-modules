@@ -179,7 +179,7 @@ class TestOmeUser(FakeAnsibleModule):
         assert result['failed'] is True
 
     def test_main_user_http_error_redacts_echoed_password(self, mocker, ome_default_args,
-                                                           ome_connection_for_user, ome_response_mock):
+                                                          ome_connection_for_user, ome_response_mock):
         """A plaintext password echoed back by OME in an HTTPError body must not be
         disclosed in the module's fail_json output."""
         ome_default_args.update({"state": "present",
@@ -197,7 +197,7 @@ class TestOmeUser(FakeAnsibleModule):
         assert result['user_status']['Password'] == "VALUE_SPECIFIED_IN_NO_LOG_PARAMETER"
 
     def test_main_user_http_error_non_json_body_does_not_crash(self, mocker, ome_default_args,
-                                                                ome_connection_for_user, ome_response_mock):
+                                                               ome_connection_for_user, ome_response_mock):
         """A non-JSON HTTPError body must not propagate uncaught out of the handler and
         skip password masking (sibling except does not catch exceptions raised inside
         this except block)."""
@@ -215,7 +215,7 @@ class TestOmeUser(FakeAnsibleModule):
         assert result['user_status'] == {}
 
     def test__get_resource_parameters_drops_none_valued_attributes(self, ome_response_mock,
-                                                                    ome_connection_for_user, mocker):
+                                                                   ome_connection_for_user, mocker):
         """attributes is declared with a sub-options spec (for Password no_log), so Ansible
         fills every unspecified sub-key with None; those must be dropped from the outgoing
         payload so a partial update does not null out fields the caller did not set."""
@@ -227,11 +227,11 @@ class TestOmeUser(FakeAnsibleModule):
                            "Enabled": True, "Description": None, "DirectoryServiceId": None,
                            "Name": None, "Locked": None, "UserTypeId": None}})
         mocker.patch(MODULE_PATH + 'ome_user.get_user_id_from_name', return_value=None)
-        _, _, payload = self.module._get_resource_parameters(f_module, ome_response_mock)
+        payload = self.module._get_resource_parameters(f_module, ome_response_mock)[2]
         assert payload == {"UserName": "user1", "Password": "UserPassword", "RoleId": "10", "Enabled": True}
 
     def test_main_user_accepts_documented_ome_account_attributes(self, mocker, ome_default_args,
-                                                                  ome_connection_for_user, ome_response_mock):
+                                                                 ome_connection_for_user, ome_response_mock):
         """The attributes sub-options allowlist must stay in sync with the OME Account API
         fields the module previously passed through unchecked (as a bare dict); EmailId,
         GenerateAndNotify and MultiFactorAuthenticationEnabled are real, settable fields on
