@@ -1,3 +1,5 @@
+.. Copyright © 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+
 .. _idrac_session_module:
 
 
@@ -128,7 +130,7 @@ Examples
     ---
     - name: Create a session
       dellemc.openmanage.idrac_session:
-        hostname: 198.162.0.1
+        hostname: 192.168.0.1
         username: username
         password: password
         ca_path: "/path/to/ca_cert.pem"
@@ -137,7 +139,7 @@ Examples
 
     - name: Delete a session
       dellemc.openmanage.idrac_session:
-        hostname: 198.162.0.1
+        hostname: 192.168.0.1
         ca_path: "/path/to/ca_cert.pem"
         state: absent
         x_auth_token: aed4aa802b748d2f3b31deec00a6b28a
@@ -148,7 +150,7 @@ Examples
       block:
         - name: Create a session
           dellemc.openmanage.idrac_session:
-            hostname: 198.162.0.1
+            hostname: 192.168.0.1
             username: username
             password: password
             ca_path: "/path/to/ca_cert.pem"
@@ -158,19 +160,19 @@ Examples
 
         - name: Call idrac_firmware_info module
           dellemc.openmanage.idrac_firmware_info:
-            idrac_ip: 198.162.0.1
+            idrac_ip: 192.168.0.1
             ca_path: "/path/to/ca_cert.pem"
             x_auth_token: "{{ authData.x_auth_token }}"
 
         - name: Call idrac_user_info module
           dellemc.openmanage.idrac_user_info:
-            idrac_ip: 198.162.0.1
+            idrac_ip: 192.168.0.1
             ca_path: "/path/to/ca_cert.pem"
             x_auth_token: "{{ authData.x_auth_token }}"
       always:
         - name: Destroy a session
           dellemc.openmanage.idrac_session:
-            hostname: 198.162.0.1
+            hostname: 192.168.0.1
             ca_path: "/path/to/ca_cert.pem"
             state: absent
             x_auth_token: "{{ authData.x_auth_token }}"

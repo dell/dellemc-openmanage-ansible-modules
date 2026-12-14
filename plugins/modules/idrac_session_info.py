@@ -110,35 +110,35 @@ EXAMPLES = r"""
 ---
 - name: Query all active iDRAC sessions
   dellemc.openmanage.idrac_session_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: admin
     idrac_password: password
     ca_path: "/path/to/ca_cert.pem"
 
 - name: Filter sessions by type
   dellemc.openmanage.idrac_session_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: admin
     idrac_password: password
     session_type: Redfish
 
 - name: Find stale sessions older than 24 hours
   dellemc.openmanage.idrac_session_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: admin
     idrac_password: password
     stale_threshold_minutes: 1440
 
 - name: Filter sessions by username
   dellemc.openmanage.idrac_session_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: admin
     idrac_password: password
     username_filter: root
 
 - name: Combined filtering
   dellemc.openmanage.idrac_session_info:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: admin
     idrac_password: password
     session_type: Redfish
@@ -149,7 +149,7 @@ EXAMPLES = r"""
   block:
     - name: Query sessions
       dellemc.openmanage.idrac_session_info:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: admin
         idrac_password: password
       register: result
@@ -168,7 +168,7 @@ EXAMPLES = r"""
   block:
     - name: Query sessions
       dellemc.openmanage.idrac_session_info:
-        idrac_ip: 198.162.0.1
+        idrac_ip: 192.168.0.1
         idrac_user: admin
         idrac_password: password
       register: result

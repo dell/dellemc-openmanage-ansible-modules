@@ -3,7 +3,7 @@
 #
 # Dell OpenManage Ansible Modules
 # Version 10.0.0
-# Copyright (C) 2020-2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+# Copyright (C) 2020-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 # GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
 #
@@ -276,7 +276,7 @@ def get_payload(module):
         "ignore_certificate_validation": "SslCheckDisabled",
         "proxy_exclusion_list": "ProxyExclusionList"
     }
-    payload = dict([(proxy_payload_map[key], params[key]) for key in proxy_payload_map if params.get(key) is not None])
+    payload = {proxy_payload_map[key]: params[key] for key in proxy_payload_map if params.get(key) is not None}
     if params.get("proxy_exclusion_list") is not None:
         payload["ProxyExclusionList"] = ";".join(params["proxy_exclusion_list"])
     return payload

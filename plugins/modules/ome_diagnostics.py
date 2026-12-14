@@ -3,7 +3,7 @@
 #
 # Dell OpenManage Ansible Modules
 # Version 10.0.1
-# Copyright (C) 2021-2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+# Copyright (C) 2021-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 # GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
 #
@@ -541,7 +541,7 @@ def test_network_connection(module, rest_obj):
         module.params["share_password"],
         module.params["share_domain"]
     )
-    job_details = rest_obj.job_tracking(conn_resp.json_data["Id"], job_wait_sec=10, sleep_time=5)
+    job_details = rest_obj.job_tracking(conn_resp.json_data["Id"], job_wait_sec=60, sleep_time=5)
     if job_details[0]:
         module.exit_json(
             msg="Unable to access the share. Ensure that the share address, share name, "

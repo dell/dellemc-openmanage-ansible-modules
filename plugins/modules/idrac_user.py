@@ -3,7 +3,7 @@
 #
 # Dell OpenManage Ansible Modules
 # Version 9.3.0
-# Copyright (C) 2018-2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+# Copyright (C) 2018-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 # GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
 #
@@ -122,7 +122,7 @@ EXAMPLES = """
 ---
 - name: Configure a new iDRAC user
   dellemc.openmanage.idrac_user:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: idrac_user
     idrac_password: idrac_password
     ca_path: "/path/to/ca_cert.pem"
@@ -140,7 +140,7 @@ EXAMPLES = """
 
 - name: Modify existing iDRAC user username and password
   dellemc.openmanage.idrac_user:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: idrac_user
     idrac_password: idrac_password
     ca_path: "/path/to/ca_cert.pem"
@@ -151,7 +151,7 @@ EXAMPLES = """
 
 - name: Delete existing iDRAC user account
   dellemc.openmanage.idrac_user:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: idrac_user
     idrac_password: idrac_password
     ca_path: "/path/to/ca_cert.pem"

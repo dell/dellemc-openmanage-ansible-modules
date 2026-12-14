@@ -7,15 +7,16 @@
 - block:
     - name: ansible-doc
       ansible.builtin.command:
-        - ansible-doc
-        - dellemc.openmanage.ome_alert_policies_message_id_info
+        argv:
+          - ansible-doc
+          - dellemc.openmanage.ome_alert_policies_message_id_info
       register: ansible_doc_hash
 
-    - local_action:
-        ansible.builtin.copy:
-          content: |
-            {{ ansible_doc_hash.stdout_lines[2:] | to_nice_yaml }}
-          dest: "{{ role_path }}/files/ansible_doc.txt"
+    - name: Get ansible-doc output
+      local_action:
+        module: copy
+        content: "{{ ansible_doc_hash.stdout_lines[2:] | to_nice_yaml }}"
+        dest: "{{ role_path }}/files/ansible_doc.txt"
       register: ansible_doc
       check_mode: true
       diff: true

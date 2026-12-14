@@ -2627,18 +2627,19 @@ releases:
         - 'Added BIOS registry info module: idrac_bios_registry_info.'
         - 'Added session info module: idrac_session_info.'
       security_changes:
-        - Added enforce_no_log parameter to idrac_session and ome_session modules to
-          enforce token protection in CI/CD pipelines (EE-01 Tier 2).
-        - Added cert_fingerprint parameter to all auth specs to enable certificate
-          fingerprint pinning for self-signed certificates (NET-01 Tier 2).
-        - Added enforce_validate_certs parameter to all auth specs to enforce TLS
-          validation in CI/CD pipelines (NET-01 Tier 1).
-        - Added image_checksum parameter to redfish_firmware module to verify firmware
-          image integrity before upload (INJ-02 Tier 2).
-        - Added warning when firmware is transferred over insecure protocols (HTTP/FTP/TFTP)
-          (INJ-02 Tier 1).
-        - Added automatic detection and warning when session modules return x_auth_token
-          without no_log enabled (EE-01 Tier 1).
+        - Added enforce_no_log parameter to idrac_session and ome_session
+          modules to enforce token protection in CI/CD pipelines (EE-01 Tier 2).
+        - Added cert_fingerprint parameter to all auth specs to enable
+          certificate fingerprint pinning for self-signed certificates (NET-01
+          Tier 2).
+        - Added enforce_validate_certs parameter to all auth specs to enforce
+          TLS validation in CI/CD pipelines (NET-01 Tier 1).
+        - Added image_checksum parameter to redfish_firmware module to verify
+          firmware image integrity before upload (INJ-02 Tier 2).
+        - Added warning when firmware is transferred over insecure protocols
+          (HTTP/FTP/TFTP) (INJ-02 Tier 1).
+        - Added automatic detection and warning when session modules return
+          x_auth_token without no_log enabled (EE-01 Tier 1).
       minor_changes:
         - Enhanced idrac_firmware module with improved error handling and cleanup.
         - Enhanced idrac_lifecycle_controller_jobs module with improved job tracking.
@@ -2673,3 +2674,51 @@ releases:
         name: idrac_session_info
         namespace: ''
     release_date: '2026-09-30'
+  11.0.1:
+    changes:
+      minor_changes:
+        - Qualified the OpenManage Enterprise (OME) modules with OpenManage
+          Enterprise 4.8.
+        - Qualified the OpenManage Enterprise (OME) modules with OpenManage
+          Enterprise 4.7.
+        - Qualified the OpenManage Enterprise (OME) modules with OpenManage
+          Enterprise 4.6.
+        - ome_diagnostics - Wait up to 60 seconds, instead of 10, for the share
+          validation job to finish.
+        - ome_user - The attributes parameter now declares its supported
+          sub-options (UserName, Password, RoleId, Enabled, Description, Name,
+          UserTypeId, DirectoryServiceId, Locked, EmailId, GenerateAndNotify
+          and MultiFactorAuthenticationEnabled).
+        - idrac_redfish_storage_controller - The ConvertToRAID and
+          ConvertToNonRAID operations now fail with a clear message when a
+          physical disk is in a RAID status that does not support the
+          operation. A disk in the Online status is treated as already
+          converted for ConvertToRAID.
+      security_fixes:
+        - ome_user - The Password sub-option of attributes is now marked as
+          no_log, so the password is masked in the module invocation log and in
+          the task output, including error responses returned by OpenManage
+          Enterprise (CWE-532).
+      bugfixes:
+        - idrac_redfish_storage_controller - (Issue 1149) - ConvertToRAID raises
+          KeyError for an iDRAC10 physical disk
+          (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1149)
+        - idrac_redfish_storage_controller - check_mode no longer sends a live
+          ConvertToRAID or ConvertToNonRAID request to iDRAC when the physical
+          disk reports a RAID status other than Ready or NonRAID.
+        - idrac_storage_volume - The RAID status of physical disks is now read
+          correctly from both iDRAC9 and iDRAC10 response formats when
+          selecting available disks.
+        - idrac_bios - (Issue 1146) - idrac_bios module does not respect
+          job_wait
+          (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1146)
+        - "ome_application_network_proxy - (Issue 1153) - Module failed:
+          'enforce_validate_certs' with 11.0
+          (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1153)"
+        - "ome_application_network_time - (Issue 1153) - Module failed:
+          'enforce_validate_certs' with 11.0
+          (https://github.com/dell/dellemc-openmanage-ansible-modules/issues/1153)"
+      release_summary: 'Qualification of the OpenManage Enterprise (OME) modules
+        with OpenManage Enterprise 4.8, 4.7 and 4.6, a security fix for the
+        ome_user module, and bug fixes.'
+    release_date: '2026-12-14'

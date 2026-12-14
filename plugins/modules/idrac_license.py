@@ -3,7 +3,7 @@
 #
 # Dell OpenManage Ansible Modules
 # Version 9.12.2
-# Copyright (C) 2024-2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+# Copyright (C) 2024-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
 # GNU General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/gpl-3.0.txt)
 #
@@ -253,7 +253,7 @@ EXAMPLES = r"""
 
 - name: Import a license to iDRAC from local
   dellemc.openmanage.idrac_license:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: "username"
     idrac_password: "password"
     ca_path: "/path/to/ca_cert.pem"
@@ -265,7 +265,7 @@ EXAMPLES = r"""
 
 - name: Import a license to iDRAC from NFS share
   dellemc.openmanage.idrac_license:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: "username"
     idrac_password: "password"
     ca_path: "/path/to/ca_cert.pem"
@@ -278,7 +278,7 @@ EXAMPLES = r"""
 
 - name: Import a license to iDRAC from CIFS share
   dellemc.openmanage.idrac_license:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: "username"
     idrac_password: "password"
     ca_path: "/path/to/ca_cert.pem"
@@ -293,7 +293,7 @@ EXAMPLES = r"""
 
 - name: Import a license to iDRAC from HTTP share
   dellemc.openmanage.idrac_license:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: "username"
     idrac_password: "password"
     ca_path: "/path/to/ca_cert.pem"
@@ -308,7 +308,7 @@ EXAMPLES = r"""
 
 - name: Delete a License from iDRAC
   dellemc.openmanage.idrac_license:
-    idrac_ip: 198.162.0.1
+    idrac_ip: 192.168.0.1
     idrac_user: "username"
     idrac_password: "password"
     ca_path: "/path/to/ca_cert.pem"
