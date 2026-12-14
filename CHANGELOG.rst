@@ -1,3 +1,5 @@
+.. Copyright (C) 2020-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+
 =============================================
 Dell OpenManage Ansible Modules Release Notes
 =============================================
